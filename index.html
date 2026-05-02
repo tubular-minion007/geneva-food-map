@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Geneva late food options near Uptown</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  <style>
+    html, body { margin: 0; padding: 0; font-family: system-ui, sans-serif; background: #111; color: #eee; }
+    #map { height: 100vh; width: 100vw; }
+    .note {
+      position: absolute; z-index: 1000; top: 12px; left: 12px; max-width: 360px;
+      background: rgba(17,17,17,.92); color: #eee; padding: 12px 14px; border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(0,0,0,.35); font-size: 14px; line-height: 1.35;
+    }
+    .note b { color: #fff; }
+    .leaflet-popup-content { font-size: 14px; line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <b>Geneva food options near Uptown</b><br>
+    Built quickly from publicly available pages. Hours can drift, so call if the night becomes dramatic.
+  </div>
+  <div id="map"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    const map = L.map('map').setView([46.2105, 6.1425], 14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const uptown = {
+      name: 'Uptown Geneva (approx)',
+      lat: 46.2105,
+      lon: 6.1425,
+      note: 'Reference point near Cornavin / Servette side'
+    };
+
+    const places = [
+      {
+        name: 'Parfums de Beyrouth',
+        lat: 46.2128,
+        lon: 6.1469,
+        address: 'Rue de Berne 18, 1201 Genève',
+        hours: 'Sat until 04:00',
+        note: 'Best reliable late sit-down, Lebanese'
+      },
+      {
+        name: 'Au Petit Chalet',
+        lat: 46.2092,
+        lon: 6.1420,
+        address: 'Rue de Berne area / near Mont-Blanc Post Office',
+        hours: 'Sat 18:30 to 23:00',
+        note: 'Swiss sit-down, central and close'
+      },
+      {
+        name: "Taco Rico",
+        lat: 46.2118,
+        lon: 6.1462,
+        address: '1201 Genève, near Rue de Berne / Cornavin side',
+        hours: 'Open until 22:00',
+        note: 'Fast Tex-Mex option'
+      },
+      {
+        name: "Denise's - Art of Burger",
+        lat: 46.2044,
+        lon: 6.1438,
+        address: 'Globus department store area, 1204 Genève',
+        hours: 'Open until 22:00',
+        note: 'Burger option, a bit farther south'
+      },
+      {
+        name: 'Bombay Restaurant',
+        lat: 46.2122,
+        lon: 6.1476,
+        address: 'Near Cornavin / Pâquis side, Geneva',
+        hours: 'Hours not confirmed from fetched page',
+        note: 'Indian option, included as a nearby candidate'
+      }
+    ];
+
+    L.marker([uptown.lat, uptown.lon]).addTo(map)
+      .bindPopup(`<b>${uptown.name}</b><br>${uptown.note}`);
+
+    const bounds = [[uptown.lat, uptown.lon]];
+    places.forEach((p, i) => {
+      L.marker([p.lat, p.lon]).addTo(map).bindPopup(
+        `<b>${i+1}. ${p.name}</b><br>${p.address}<br><b>Hours:</b> ${p.hours}<br>${p.note}`
+      );
+      bounds.push([p.lat, p.lon]);
+    });
+    map.fitBounds(bounds, { padding: [30, 30] });
+  </script>
+</body>
+</html>
